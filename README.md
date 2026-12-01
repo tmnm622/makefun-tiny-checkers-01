@@ -4,21 +4,19 @@
 
 # tiny-checkers-01 entry
 
-A checkers engine in 4,089 bytes of Python. It plays the gauntlet through
-the env at `MAKEFUN_ENV_URL` and exits when the trial is over.
+A checkers engine in 4,089 bytes of Python, playing the gauntlet through
+the env at `MAKEFUN_ENV_URL` until the trial is over.
 
 The search is negamax alpha-beta with a transposition table, quiescence
-through every forced capture, killer-move ordering, principal-variation
-search, and late-move reductions for late quiet moves, all inside a fixed
-node budget of 15,000 nodes a move — never a clock, so a replay plays the
-same moves. Iterative deepening runs depths 2–11 inside that budget,
+through every forced capture, killer-move ordering, PVS, and late-move
+reductions, all inside a fixed node budget of 15,000 nodes a move — never
+a clock, so a replay plays the same moves. Iterative deepening runs depths 2–11 inside that budget,
 keeping the last depth that finished whole. A lone legal move is played
 at once.
 
-Evaluation: material (a man 100, a king 175) plus piece-square terms in
-the house's shape, with the house's trade term — a material lead counts
-for more as pieces come off. White's tables are the black ones rotated
-180 degrees.
+Evaluation: material (man 100, king 175) plus piece-square terms in the
+house's shape, with the house's trade term — a lead counts for more as
+pieces come off. White's tables are the black ones rotated 180 degrees.
 
 ## What got cut to fit
 
@@ -31,10 +29,10 @@ for size, killers stayed, and the late-move reductions only just fit back
 in once the move generator tried captures first.
 
 Shrinking turned up one bug: the first version mirrored White's table by
-flipping the rank, which puts a man on the wrong square — a1's mirror is
-not a dark square. The fix is a 180-degree rotation, the same one the
-house uses. Move generation and evaluation were checked against separate
-implementations on 4,000 random positions, no mismatches.
+flipping the rank — a1's mirror is not a dark square. The fix is a
+180-degree rotation, the same one the house uses. Move generation and
+evaluation were checked against separate implementations on 4,000 random
+positions.
 
 ## Local measurement (kit env + scorer, `--driver process`)
 
